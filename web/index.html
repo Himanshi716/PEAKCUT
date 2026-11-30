@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PeakCut</title>
 <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -700,9 +700,6 @@ dialog::backdrop{background:rgba(14,12,11,.42);animation:fadein .16s ease}
 .toast{background:var(--frame);color:var(--frame-text);border:1px solid var(--frame-2);border-radius:var(--r);padding:12px 16px;max-width:380px;animation:rise .2s ease;display:flex;gap:10px;align-items:center;font-weight:500}
 .toast::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand);flex:none}
 .toast.ok::before{background:#3DDC97}.toast.bad::before{background:#FF6B78}
-.toast .rep{margin-left:auto;border:0;background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:12px;font-weight:600;padding:3px 9px;border-radius:6px;cursor:pointer;white-space:nowrap}
-.toast .rep:hover{background:rgba(255,255,255,.18)}
-.err .rep{margin-left:8px;border:0;background:transparent;color:inherit;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;padding:0}
 
 .ntoast{display:flex;gap:12px;align-items:flex-start;width:340px;max-width:calc(100vw - 40px);padding:12px 12px 12px 12px;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--text);cursor:pointer;text-align:left;
   animation:ntin .35s cubic-bezier(.2,.8,.2,1) both;transition:background-color .15s ease}
@@ -1491,7 +1488,7 @@ dialog[open]{animation:fadein .16s ease}
 .sch-ev.ok{background:#EAF6EF}.sch-ev.ok em{color:var(--good)}.sch-ev.bad{background:#FDF0F0}.sch-ev.bad em{color:var(--bad)}
 .sch-ev.warn{background:#FFF7E0}.sch-ev.warn em{color:#B07F00}.sch-ev.run{background:var(--brand-soft)}.sch-ev.run em{color:var(--brand-deep)}
 .sch-ev.ok time{color:var(--text)}.sch-ev.bad time{color:var(--bad)}
-@media (max-width:1100px){.sch-month{grid-template-columns:repeat(4,minmax(0,1fr))!important;height:auto!important}.sch-cell{min-height:180px}}
+@media (min-width:761px) and (max-width:1100px){.sch-month{grid-template-columns:repeat(4,minmax(0,1fr))!important;height:auto!important}.sch-cell{min-height:180px}}
 .sch-tg{height:max(460px,calc(100vh - 190px));overflow:auto;background:#fff;border:1px solid var(--line);border-radius:var(--r);scrollbar-width:thin;position:relative}
 .sch-tgh{display:grid;grid-template-columns:56px repeat(7,minmax(110px,1fr));position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid var(--line)}
 .sch-dh2{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 4px;border-left:1px solid var(--line)}
@@ -1527,7 +1524,7 @@ dialog[open]{animation:fadein .16s ease}
 .sch-card.narrow img,.sch-card.narrow .noimg{display:none}.sch-card.narrow .sch-ct em{display:none}
 .sch-card[draggable=true]{cursor:grab}.sch-card.dragging{opacity:.45}
 .sch-wrap{padding:10px}
-@media (max-width:760px){.sch-wds{display:none}.sch-month{grid-template-columns:1fr;height:auto;grid-template-rows:none!important}.sch-cell.out{display:none}.sch-cell{min-height:0}
+@media (max-width:760px){.sch-wds{display:none}.sch-month{grid-template-columns:1fr;height:auto!important;grid-template-rows:none!important}.sch-cell.out{display:none}.sch-cell{min-height:0}
   .sch-week{grid-template-columns:1fr}.sch-day{min-height:0}.sch-dh small{margin-left:auto}
   .sch-bar{flex-direction:column;align-items:stretch}.sch-nav{flex-wrap:wrap}.sch-nav b{flex-basis:100%;margin:6px 0 0}
   .sch-filters{display:grid;grid-template-columns:1fr 1fr}.sch-filters select{width:100%;min-width:0}.sch-filters .btn{width:100%}
@@ -1880,7 +1877,8 @@ textarea.cpg-in{height:auto;padding:8px 12px;resize:vertical}.cpg-in:focus{borde
 .cpg-c:hover{outline-color:var(--brand)}.cpg-c img{width:100%;height:100%;object-fit:cover;display:block}
 .cpg-c i{position:absolute;right:3px;top:3px;width:6px;height:6px;border-radius:50%;background:var(--good)}
 .cpg-cm{font-size:11px;font-weight:700;color:var(--faint);display:grid;place-items:center}
-@media (max-width:1200px){.cpg-grid{grid-template-columns:230px minmax(0,1fr)}.cpg-vids{grid-column:1/-1;position:static;max-height:none}}
+@media (max-width:1200px){.cpg-vids{grid-column:1/-1;position:static;max-height:none}}
+@media (min-width:821px) and (max-width:1200px){.cpg-grid{grid-template-columns:230px minmax(0,1fr)}}
 .cpg-wrap{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;align-items:start}.cpg-main{min-width:0}
 .cpg-nav{position:sticky;top:76px;padding-right:12px;border-right:1px solid var(--line);min-height:calc(100vh - 120px);display:flex;flex-direction:column;gap:2px}
 .cpg-nav button{display:flex;align-items:center;gap:9px;height:38px;padding:0 12px;border:0;border-radius:9px;background:none;font:inherit;font-size:13.5px;font-weight:600;color:var(--dim);cursor:pointer;text-align:left;transition:background-color .15s ease,color .15s ease}
@@ -2240,6 +2238,26 @@ textarea.cpg-in{height:auto;padding:8px 12px;resize:vertical}.cpg-in:focus{borde
 .tp9-cam.styled::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:var(--cb,none);z-index:1;pointer-events:none}
 /* the cam's picture fills its box a hair past the edge, so no gap shows between it and a rounded edge or border */
 .tp9-cam.real video,.tp9-cam.real img{inset:-2%;width:104%;height:104%}
+@media (max-width:900px){
+  .app,.app.mini{grid-template-columns:minmax(0,1fr);height:100dvh}
+  main,.side{height:100dvh}
+  .side{width:min(280px,85vw);padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));visibility:hidden}
+  .app.open .side{visibility:visible}
+  .sch-wc.past{display:flex}
+}
+@media (max-width:760px){
+  .topbar{padding-top:max(10px,env(safe-area-inset-top))}
+  .topbar.tabbed .utabs{flex:1 0 100%;max-width:100%;overflow-x:auto}
+  .content{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .dlg-foot{flex-wrap:wrap}
+  dialog{max-height:calc(100dvh - 16px);max-width:calc(100vw - 16px)}
+  .cpr{flex-wrap:wrap}.cpr-id{min-width:50%}.cpr>a.btn{display:inline-flex}
+  .topbar #actions .btn,.icon-btn.menu,.nav-item,.dlg-foot .btn{min-height:44px}
+  .icon-btn.menu{min-width:44px}
+  .composer-bar{position:relative}
+  .composer-bar .pick{position:static}
+  .composer-bar .pick-menu{left:8px;right:8px;min-width:0;max-width:none}
+}
 </style>
 </head>
 <body>
@@ -2348,10 +2366,29 @@ async function api(path, opt) {
   return r.json();
 }
 const send = (path, body, method = "POST") => api(path, {method, headers:{"Content-Type":"application/json"}, body:JSON.stringify(body ?? {})});
+async function copyText(text) {
+  if (navigator.clipboard?.writeText) {
+    try { await navigator.clipboard.writeText(text); return; } catch {}
+  }
+  // Phones on a local HTTP address may only support selection-based copying.
+  const field = document.createElement("textarea");
+  const previous = document.activeElement;
+  field.value = text;
+  field.readOnly = true;
+  field.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+  (previous?.closest("dialog[open]") || document.body).append(field);
+  try {
+    field.select();
+    field.setSelectionRange(0, field.value.length);
+    if (!document.execCommand("copy")) throw new Error("Your browser blocked copying. Select the text and copy it.");
+  } finally {
+    field.remove();
+    previous?.focus({preventScroll:true});
+  }
+}
 function toast(msg, kind = "") {
   if (!msg) return;
   const t = document.createElement("div"); t.className = "toast " + kind; t.textContent = msg;
-  if (kind === "bad") { const r = document.createElement("button"); r.className = "rep"; r.textContent = "Report"; r.onclick = () => { t.remove(); openFeedback("bug", msg); }; t.append(r); }
   const box = $("#toasts"); box.append(t);
   try { if (box.matches(":popover-open")) box.hidePopover(); box.showPopover(); } catch {}   // the top layer: above any open dialog
   setTimeout(() => { t.remove(); if (!box.children.length) try { box.hidePopover(); } catch {} }, kind === "bad" ? 7000 : 3200);
@@ -2683,7 +2720,7 @@ function openAcct() {
   const u = S.status.user;
   const on = S.status.accounts !== false;
   p.innerHTML = `${on ? `<div class="who2"><b>${esc(u.name)}</b><span>${esc(u.email)}</span></div>` : ""}
-    <button data-act="go" data-v="usage">${ic("bolt")}AI</button><button data-act="tour">${ic("play")}Take the tour</button>${S.status.links?.follow ? `<button data-act="feedback">${ic("chat")}Send feedback</button>` : ""}
+    <button data-act="go" data-v="usage">${ic("bolt")}AI</button><button data-act="tour">${ic("play")}Take the tour</button>
     ${on ? `<button class="danger" data-act="logout">${ic("signout")}Sign out</button>` : ""}`;
   openPop(p, $("[data-act=acctmenu]"));
 }
@@ -2727,13 +2764,6 @@ async function checkNew(first) {
     if (fresh.length) { fresh.forEach(noticeToast); chime(); }
     lastNotice = Math.max(lastNotice, top); localStorage.setItem("lastNotice", lastNotice);
   } catch {}
-}
-/* feedback goes to the maker's Instagram. A problem's message is copied first, so it can be pasted there. */
-async function openFeedback(kind = "bug", context = "") {
-  const url = S.status?.links?.follow;
-  if (!url) return toast(context ? "Copy this message and open an issue on GitHub." : "There's no feedback link on this server.");
-  if (context) { try { await navigator.clipboard.writeText(context); toast("The problem is copied. Paste it in your message.", "ok"); } catch {} }
-  window.open(url, "_blank", "noopener");
 }
 // while PeakCut updates itself: say what it is doing, and load the page again once the new version answers
 function updShow(doing, pct) {
@@ -4186,7 +4216,7 @@ function jobHtml(j) {
       ? `<div class="noclips"><span class="nc-ic">${ic("scissors")}</span><div><b>No clip-worthy moments found</b><span>The AI didn't rate any moment highly enough. Press Clip anyway and it looks again, closely, and makes clips from the best moments there are.</span></div>
           <button class="btn primary" data-act="clipanyway" data-j="${esc(j.id)}">${ic("scissors")}Clip anyway</button></div>`
       : j.status === "done" && !j.clips.length ? `<p class="sub">${esc(j.stage)}</p>` : ""}
-    ${j.error && isYtRefused(j) ? getVid(j) : j.error ? `<div class="err">${esc(j.error)}<button class="rep" data-act="report" data-ctx="${esc("Video failed: " + (j.title || j.source.name || "") + " | " + j.error)}">Report this</button></div>` : ""}${j.ai?.note ? `<p class="sub">${esc(j.ai.note)}</p>` : ""}`;
+    ${j.error && isYtRefused(j) ? getVid(j) : j.error ? `<div class="err">${esc(j.error)}</div>` : ""}${j.ai?.note ? `<p class="sub">${esc(j.ai.note)}</p>` : ""}`;
 }
 /* ---- selecting several videos and clips: delete or download them together */
 const sel = () => (S.sel = S.sel || new Set());
@@ -6394,7 +6424,7 @@ document.addEventListener("click", async e => {
       const foot = S.creators.find(x => x.id === jobOf(d.j).creator)?.post_footer;
       // A description the person wrote is copied as written; otherwise only the tags it does not already end with are added.
       const tags = saved.fixed_description ? "" : (c.hashtags || []).filter(h => !(c.description || "").includes("#" + h)).map(h => "#" + h).join(" ");
-      await navigator.clipboard.writeText([c.title, c.description, tags, foot].filter(Boolean).join("\n\n")); return toast("Post text copied", "ok");
+      await copyText([c.title, c.description, tags, foot].filter(Boolean).join("\n\n")); return toast("Post text copied", "ok");
     }
     if (a === "logout") { await api("/api/auth/logout", {method:"POST"}); location.href = "/"; return; }
     if (a === "pwsave") {
@@ -6646,14 +6676,12 @@ document.addEventListener("click", async e => {
     }
     if (a === "storcancel") { await send("/api/storage", {cancel: true}, "PUT"); toast("Kept the current folder", "ok"); return drawSettings(); }
     if (a === "appsetup") { S.setupOpen = d.p && S.setupOpen !== d.p ? d.p : ""; return drawSettings(); }
-    if (a === "copytext") { await navigator.clipboard.writeText(d.t); return toast("Copied", "ok"); }
+    if (a === "copytext") { await copyText(d.t); return toast("Copied", "ok"); }
     if (a === "appsave") {
       await send("/api/apps", {platform: d.p, client_id: $("#app_id").value, client_secret: $("#app_secret").value, config_id: $("#app_config")?.value ?? null, open: $("#app_open")?.checked ?? null}, "PUT");
       S.setupOpen = ""; S.status = await api("/api/status"); toast("Saved. People can connect now.", "ok"); return drawSettings();
     }
     if (a === "bell") return openBell();
-    if (a === "feedback") return openFeedback("bug");
-    if (a === "report") return openFeedback("bug", d.ctx);
     if (a === "acctmenu") return openAcct();
     if (a === "bellread") { await markRead(); return openBell().then(openBell); }
     if (a === "ntgo") { closePops(); const l = d.link || ""; if (l.startsWith("/app")) { const [v, tab] = fromPath(l); return go(v, tab); } if (l.startsWith("/")) location.href = l; return; }

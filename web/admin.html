@@ -259,7 +259,6 @@ function toast(msg, kind = "") {
 const S = {tab:"overview", data:null, me:null, q:"", filter:"all", sort:"created_at", fb:null, fbStatus:"open", fbFresh:new Set()};
 const TABS = {overview:["Overview", "home", "Sign-ups, videos and AI use across this PeakCut server."],
               users:["Users", "users", "Every account. Open one to see how much it uses the AI."],
-              feedback:["Feedback", "chat", "Bug reports, feature ideas and other messages from users."],
               activity:["Activity", "clock", "Everything admins have done, newest first."]};
 const pathFor = t => "/admin" + (t === "overview" ? "" : "/" + t);
 const fromPath = () => { const k = location.pathname.replace(/\/$/, "").split("/")[2]; return TABS[k] ? k : "overview"; };
@@ -480,7 +479,7 @@ document.addEventListener("click", async e => {
   const a = b.dataset.act, d = b.dataset;
   try {
     if (a === "tab") { e.preventDefault(); return go(d.k); }
-    if (a === "refresh") { await load(); await loadFeedback(); if (S.tab === "users") await loadUsers(); return toast("Up to date", "ok"); }
+    if (a === "refresh") { await load(); if (S.tab === "users") await loadUsers(); return toast("Up to date", "ok"); }
     if (a === "upage") { S.upage = Number(d.p); await loadUsers(); return $("#main").scrollTo(0, 0); }
     if (a === "fbfilter") { S.fbStatus = d.k; return loadFeedback(); }
     if (a === "fbset") { await send(`/api/admin/feedback/${d.id}`, {status: d.s}); toast(d.s === "done" ? "Marked done" : "Reopened", "ok"); return loadFeedback(); }
@@ -523,8 +522,7 @@ document.addEventListener("click", async e => {
   S.tab = fromPath(); draw();
   try { S.me = (await api("/api/auth/me")).user; } catch {}
   await load();
-  if (S.tab !== "feedback") loadFeedback();   // for the count beside Feedback
-  setInterval(() => { if (!$("#dlg").open && document.visibilityState === "visible") { load(); if (S.tab !== "feedback") loadFeedback(); } }, 30000);
+  setInterval(() => { if (!$("#dlg").open && document.visibilityState === "visible") load(); }, 30000);
 })();
 </script>
 </body>
