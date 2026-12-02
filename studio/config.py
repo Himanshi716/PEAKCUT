@@ -141,7 +141,12 @@ ASR_MODEL_AR_URL = env("PEAKCUT_ASR_MODEL_AR_URL") or (
     f"3ae1fba562d68ce5299ea32659e5973cf464e034/{ASR_MODEL_AR}.tar.bz2")
 ASR_MODEL_AR_SHA256 = (env("PEAKCUT_ASR_MODEL_AR_SHA256")
                        or "033ac7d886b3a4f04f66f3b8959456d7f4aa28ad4dae9da96a9cc716448efff9").strip().lower()
-DATABASE_URL = env("DATABASE_URL") or f"sqlite:///{(DATA_DIR / 'peakcut.db').as_posix()}"
+_raw_db_url = env("DATABASE_URL")
+if _raw_db_url.startswith("postgres://"):
+    _raw_db_url = "postgresql+psycopg://" + _raw_db_url[len("postgres://"):]
+elif _raw_db_url.startswith("postgresql://"):
+    _raw_db_url = "postgresql+psycopg://" + _raw_db_url[len("postgresql://"):]
+DATABASE_URL = _raw_db_url or f"sqlite:///{(DATA_DIR / 'peakcut.db').as_posix()}"
 # Commercials and "be right back" screens are stitched into streams. A clip taken from one is worthless, so those
 # seconds can be found and left out. It is off by default: it reads the whole video once, which is not free, and
 # a video that is meant to be still must not lose its clips. PEAKCUT_SKIP_STATIC=1 turns it on.
@@ -165,7 +170,7 @@ def user_dir(uid: str) -> Path:
 
 # ---------------------------------------------------------------- the site
 HOST = env("PEAKCUT_HOST", "127.0.0.1")
-PORT = int(env("PEAKCUT_PORT") or "8765")
+PORT = int(env("PEAKCUT_PORT") or env("PORT") or "8765")
 PUBLIC_URL = (env("PEAKCUT_PUBLIC_URL") or f"http://127.0.0.1:{PORT}").rstrip("/")   # e.g. https://peakcut.com
 HTTPS = PUBLIC_URL.startswith("https://")
 SESSION_DAYS = int(env("PEAKCUT_SESSION_DAYS", "30"))
